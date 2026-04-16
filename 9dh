@@ -1,0 +1,58 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.TimeUnit;
+
+public class Clock {
+
+    LocalDateTime time; // цаг хадгалах хувьсагч
+    DateTimeFormatter format; // хэвлэх формат
+
+    public Clock() {
+        format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    }
+
+    public void setClock(int y, int m, int d, int h, int min, int s) {
+        time = LocalDateTime.of(y, m, d, h, min, s);
+    }
+
+    public void autoSetClock() {
+        time = LocalDateTime.now();
+    }
+
+    public void tickClock() {
+        time = time.plusSeconds(1);
+    }
+
+    public void tickClock(int sec) {
+        time = time.plusSeconds(sec);
+    }
+
+    public void showTime() {
+        System.out.println(time.format(format));
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        Clock c1 = new Clock();
+        c1.setClock(2022, 9, 27, 23, 59, 55);
+
+        System.out.println("Manual clock:");
+
+        for (int i = 0; i < 10; i++) {
+            c1.showTime();
+            c1.tickClock();
+            TimeUnit.SECONDS.sleep(1); // 1 сек pause
+        }
+
+        Clock c2 = new Clock();
+        c2.autoSetClock();
+
+        System.out.println("\nAuto clock:");
+
+        for (int i = 0; i < 10; i++) {
+            c2.showTime();
+            c2.tickClock();
+            TimeUnit.SECONDS.sleep(1);
+        }
+    }
+}
